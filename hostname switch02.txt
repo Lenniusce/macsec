@@ -1,0 +1,14 @@
+hostname switch02
+!
+key chain FANCY_KEYCHAIN_NAME macsec
+     key KEY_NAME
+    	cryptographic-algorithm aes-256-cma
+       key-string KEY
+mka policy FANCY_POLICY_NAME
+ 	macsec-cipher-suite gcm-aes-128
+ 	confidentiality-offset 0
+interface G0/1
+ 	switchport mode trunk
+ 	macsec network-link
+ 	mka policy FANCY_POLICY_NAME
+ 	mka pre-shared-key key-chain FANCY_KEYCHAIN_NAME
